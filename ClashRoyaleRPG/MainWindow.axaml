@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ClashRoyaleRPG.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+        x:Class="ClashRoyaleRPG.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Clash Royale RPG - Générateur de Personnages"
+        Width="900" Height="700">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            
+            <TextBlock Text="Clash-a-Rama" 
+                       FontSize="28" 
+                       FontWeight="Bold" 
+                       HorizontalAlignment="Center"
+                       Foreground="#FFD700"/>
+            
+            <Separator Height="2" Background="#FFD700"/>
+            
+            <Image Source="{Binding ImagePersonnage}" 
+                   Width="200" 
+                   Height="200"
+                   Stretch="Uniform"
+                   IsVisible="{Binding ImagePersonnage, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+            <Border Background="#2A2A2A" 
+                    CornerRadius="10" 
+                    Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="📋 Informations de Base" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Foreground="#4A9EFF"/>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Nom du personnage :"/>
+                        <TextBox Text="{Binding Personnage.Nom}" 
+                                 Watermark="Entrez un nom..."
+                                 Width="300"
+                                 HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Sexe :"/>
+                        <ComboBox ItemsSource="{Binding SexesDisponibles}"
+                                  SelectedItem="{Binding SexeSelectionne}"
+                                  Width="200"
+                                  HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5">
+                        <TextBlock Text="Race :"/>
+                        <ComboBox ItemsSource="{Binding RacesDisponibles}"
+                                  SelectedItem="{Binding RaceSelectionnee}"
+                                  Width="200"
+                                  HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5" IsVisible="{Binding Personnage.ClasseActuelle, Converter={x:Static ObjectConverters.IsNotNull}}">
+                        <TextBlock Text="Classe de départ :"/>
+                        <TextBlock Text="{Binding Personnage.ClasseActuelle.Nom}" 
+                                   FontWeight="Bold" 
+                                   FontSize="16"
+                                   Foreground="#4CAF50"/>
+                    </StackPanel>
+                    
+                </StackPanel>
+            </Border>
+
+            <Border Background="#2A2A2A" 
+                    CornerRadius="10" 
+                    Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Attributs" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Foreground="#4A9EFF"/>
+
+                    <StackPanel Spacing="10">
+                        <Button Content="Lancer le dé pour obtenir des points"
+                                Command="{Binding LancerDeCommand}"
+                                HorizontalAlignment="Left"
+                                Background="#FF6B35"
+                                Foreground="White"
+                                Padding="15,8"/>
+                        
+                        <TextBlock Text="{Binding MessagePoints}"
+                                   FontWeight="Bold"
+                                   FontSize="16"
+                                   Foreground="#FFD700"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="150,100,80,80" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,10,0,0">
+
+                        <TextBlock Grid.Column="0" Grid.Row="0" Text="Attribut" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBlock Grid.Column="1" Grid.Row="0" Text="Valeur" FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Grid.Row="0" Text="" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                        <TextBlock Grid.Column="0" Grid.Row="1" Text="Force" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Grid.Row="1" Text="{Binding Personnage.Attributs.Force}" 
+                                   FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Button Grid.Column="2" Grid.Row="1" Content="+" Command="{Binding AjouterPointCommand}" CommandParameter="Force" Width="35" Height="35"/>
+                        <Button Grid.Column="3" Grid.Row="1" Content="-" Command="{Binding RetirerPointCommand}" CommandParameter="Force" Width="35" Height="35"/>
+
+                        <TextBlock Grid.Column="0" Grid.Row="2" Text="Agilité" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Column="1" Grid.Row="2" Text="{Binding Personnage.Attributs.Agilite}" 
+                                   FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <Button Grid.Column="2" Grid.Row="2" Content="+" Command="{Binding AjouterPointCommand}" CommandParameter="Agilite" Width="35" Height="35" Margin="0,5,0,0"/>
+                        <Button Grid.Column="3" Grid.Row="2" Content="-" Command="{Binding RetirerPointCommand}" CommandParameter="Agilite" Width="35" Height="35" Margin="0,5,0,0"/>
+                        
+                        <TextBlock Grid.Column="0" Grid.Row="3" Text="Intelligence" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Column="1" Grid.Row="3" Text="{Binding Personnage.Attributs.Intelligence}" 
+                                   FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <Button Grid.Column="2" Grid.Row="3" Content="+" Command="{Binding AjouterPointCommand}" CommandParameter="Intelligence" Width="35" Height="35" Margin="0,5,0,0"/>
+                        <Button Grid.Column="3" Grid.Row="3" Content="-" Command="{Binding RetirerPointCommand}" CommandParameter="Intelligence" Width="35" Height="35" Margin="0,5,0,0"/>
+
+                        <TextBlock Grid.Column="0" Grid.Row="4" Text="Constitution" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Column="1" Grid.Row="4" Text="{Binding Personnage.Attributs.Constitution}" 
+                                   FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <Button Grid.Column="2" Grid.Row="4" Content="+" Command="{Binding AjouterPointCommand}" CommandParameter="Constitution" Width="35" Height="35" Margin="0,5,0,0"/>
+                        <Button Grid.Column="3" Grid.Row="4" Content="-" Command="{Binding RetirerPointCommand}" CommandParameter="Constitution" Width="35" Height="35" Margin="0,5,0,0"/>
+
+                        <TextBlock Grid.Column="0" Grid.Row="5" Text="Charisme" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <TextBlock Grid.Column="1" Grid.Row="5" Text="{Binding Personnage.Attributs.Charisme}" 
+                                   FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,5,0,0"/>
+                        <Button Grid.Column="2" Grid.Row="5" Content="+" Command="{Binding AjouterPointCommand}" CommandParameter="Charisme" Width="35" Height="35" Margin="0,5,0,0"/>
+                        <Button Grid.Column="3" Grid.Row="5" Content="-" Command="{Binding RetirerPointCommand}" CommandParameter="Charisme" Width="35" Height="35" Margin="0,5,0,0"/>
+                    </Grid>
+
+                    <Button Content="Appliquer les bonus raciaux"
+                            Command="{Binding AppliquerBonusCommand}"
+                            HorizontalAlignment="Left"
+                            Background="#4CAF50"
+                            Foreground="White"
+                            Padding="15,8"
+                            Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#2A2A2A" 
+                    CornerRadius="10" 
+                    Padding="20"
+                    IsVisible="{Binding Personnage.Race, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Résumé du Personnage" 
+                               FontSize="20" 
+                               FontWeight="Bold"
+                               Foreground="#4A9EFF"/>
+                    
+                    <TextBlock Text="{Binding Personnage.Nom, StringFormat='Nom : {0}'}" FontSize="16"/>
+                    <TextBlock Text="{Binding Personnage.Sexe, StringFormat='Sexe : {0}'}" FontSize="14"/>
+                    <TextBlock Text="{Binding Personnage.Race.Nom, StringFormat='Race : {0}'}" FontSize="14"/>
+                    <TextBlock Text="{Binding Personnage.ClasseActuelle.Nom, StringFormat='Classe : {0}'}" FontSize="14"/>
+                    <TextBlock Text="{Binding Personnage.Niveau, StringFormat='Niveau : {0}'}" FontSize="14"/>
+                    <TextBlock Text="{Binding Personnage.Race.CapaciteSpeciale, StringFormat='Capacité spéciale : {0}'}" FontSize="14" Foreground="#FFD700"/>
+
+                    <StackPanel Spacing="5" IsVisible="{Binding Personnage.Competences.Count}">
+                        <TextBlock Text="Compétences :" FontWeight="Bold" FontSize="14" Margin="0,10,0,0"/>
+                        <ItemsControl ItemsSource="{Binding Personnage.Competences}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding StringFormat='• {0}'}" Margin="10,2,0,0"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <StackPanel Spacing="5" IsVisible="{Binding EvolutionsPossibles.Count}">
+                        <TextBlock Text="Évolutions possibles :" FontWeight="Bold" FontSize="14" Margin="0,10,0,0" Foreground="#9C27B0"/>
+                        <ItemsControl ItemsSource="{Binding EvolutionsPossibles}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding StringFormat='→ {0}'}" Margin="10,2,0,0" Foreground="#CE93D8"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            
+        </StackPanel>
+    </ScrollViewer>
+</Window>
